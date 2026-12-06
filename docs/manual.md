@@ -57,8 +57,10 @@ A high score shows up in each session, so you can always try to improve at each 
 But beware! The arena borders are electrified, and the snake is poisonous to
 itself. Hitting a wall or biting its own tail ends the game.
 
-The goal is simple: eat as many apples as you can. When the game ends, the
-Game Over screen shows your final score.
+The goal is to fill the whole arena with the snake. When no free cell is
+left for a new apple, you win!
+
+
 
 Controls
 --------
