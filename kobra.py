@@ -85,6 +85,7 @@ pygame.display.set_caption(WINDOW_TITLE)
 
 game_on = True
 show_grid = True
+sound_muted = False
 
 # Index into DIFFICULTIES. It is only changed in the Options screen, so
 # it is kept after a Game Over and restart. Closing the game resets it.
@@ -124,15 +125,19 @@ def center_prompt(title, subtitle, hint=None):
 
     # Pause here until the player presses a key. The same prompt is used
     # when a new game starts and when a game ends.
+    # M toggles sound without leaving the prompt.
     # The window-close event must also work while we are waiting.
     while (event := pygame.event.wait()):
         if event.type == pygame.KEYDOWN:
-            break
+            if event.key in (pygame.K_q, pygame.K_ESCAPE):
+                quit_game()
+            elif event.key == pygame.K_m:
+                toggle_mute()
+            else:
+                break
+
         if event.type == pygame.QUIT:
             quit_game()
-
-    if event.key in (pygame.K_q, pygame.K_ESCAPE):
-        quit_game()
 
     return event.key
 
@@ -168,6 +173,7 @@ def run_menu(title, options, cursor=0, chosen=None):
     """Show a menu and return the index of the option confirmed with Enter.
 
     Navigate with W/S or the Up/Down arrows. Q (or Esc) quits the game.
+    M toggles sound without leaving the menu.
     """
     draw_menu(title, options, cursor, chosen)
 
@@ -180,6 +186,8 @@ def run_menu(title, options, cursor=0, chosen=None):
         if event.type == pygame.KEYDOWN:
             if event.key in (pygame.K_q, pygame.K_ESCAPE):
                 quit_game()
+            elif event.key == pygame.K_m:
+                toggle_mute()
             elif event.key in (pygame.K_UP, pygame.K_w, pygame.K_KP8):
                 cursor = (cursor - 1) % len(options)
             elif event.key in (pygame.K_DOWN, pygame.K_s, pygame.K_KP2):
@@ -304,6 +312,21 @@ def stop_sound(key):
 
     for sound in sounds.get(key, []):
         sound.stop()
+
+
+def toggle_mute():
+    """Toggle the volume of all loaded sound effects."""
+    global sound_muted
+
+    if not sounds:
+        return
+
+    sound_muted = not sound_muted
+    volume = 0.0 if sound_muted else 1.0
+
+    for sound_list in sounds.values():
+        for sound in sound_list:
+            sound.set_volume(volume)
 
 
 def draw_score(score):
@@ -660,6 +683,8 @@ while True:
                 finish_roulette_if_spinning()
                 game_on = not game_on
                 pause_message = ""
+            elif event.key == pygame.K_m:
+                toggle_mute()
             elif event.key == pygame.K_SPACE and not game_on:
                 roll_skin()
             elif event.key == pygame.K_F12:

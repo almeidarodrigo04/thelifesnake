@@ -76,6 +76,8 @@ Controls
   or pause, a successful save shows `Screenshot saved` for about two seconds.
   Pressing F12 again restarts the timer after a successful save. The message
   disappears even while paused and is not included in screenshots.
+- **M:** Mute or unmute all sound effects. Works during gameplay, while paused,
+  and on the title and game over screens.
 - **Q or Escape:** Quit the game.
 
 At the start and Game Over screens, press any key other than Q or Escape
