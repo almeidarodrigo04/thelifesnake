@@ -1,7 +1,7 @@
-KobraPy Manual
+TheLifeSnake Manual
 ==============
 
-KobraPy is a simple Python implementation of the classic snake game.
+TheLifeSnake is a simple Python implementation of the classic snake game.
 
 Requirements
 ------------
@@ -19,7 +19,7 @@ alongside it. If `pygame` is already installed in your environment, run
 Setup and Running
 -----------------
 
-Run the following commands from the KobraPy project directory. A virtual
+Run the following commands from the TheLifeSnake project directory. A virtual
 environment keeps Pygame separate from other Python projects and from your
 system Python installation.
 
@@ -62,9 +62,18 @@ itself. Hitting a wall or biting its own tail ends the game.
 The goal is simple: eat as many apples as you can. When the game ends, the
 Game Over screen shows your final score.
 
+Before a game starts, press **O** on the start screen to open the options
+panel. Use **Up/Down** to select an option and **Left/Right** to change its
+value. The panel lets you adjust the snake's speed and the number of apples
+present at once. The defaults are a speed of 7 and one apple. Press **Enter**
+to start the game.
+
 Controls
 --------
 
+- **Arrow keys or WASD:** Steer the snake.
+- **P:** Pause or resume the game.
+- **R:** Restart the game.
 - **Arrow keys, WASD, or the numeric keypad:** Steer the snake. On the
   keypad, use 8 (up), 4 (left), 6 (right), and 2 or 5 (down).
 - **P:** Pause or resume the game. A `Paused` label appears over the arena
@@ -78,13 +87,18 @@ Controls
   disappears even while paused and is not included in screenshots.
 - **M:** Mute or unmute all sound effects. Works during gameplay, while paused,
   and on the title and game over screens.
+- **C:** Cycle the snake's color during play: green, yellow, blue, purple, then
+  back to green. The selected color is kept when you restart a game.
+- **P:** Pause or resume the game.
 - **Q or Escape:** Quit the game.
 
-At the start and Game Over screens, press any key other than Q or Escape
-to begin a new game.
+F12 also works at the start and Game Over screens, where it keeps the prompt 
+open. On the start screen, press **O** to open the options panel. 
+Press any other key except Q, Escape, F12, or O (on the start screen) to start 
+a new game.
 
 Programming Exercise
 --------------------
 
-For instructions on using KobraPy as a programming exercise, see
+For instructions on using TheLifeSnake as a programming exercise, see
 [`docs/exercise.md`](exercise.md).

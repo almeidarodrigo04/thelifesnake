@@ -19,9 +19,14 @@ Contribution Workflow
 
 1. Open an issue describing the problem or proposed improvement, or choose
    an existing issue.
-2. Fork the repository and create a branch for your changes.
+2. Fork the repository (or, if you have write access, work in it directly)
+   and create a branch for your changes, named
+   `feat/<issue-number>/<short-note>` (see
+   [docs/conventions.md](docs/conventions.md)).
 3. Make your changes, following the conventions below.
-4. Submit a pull request referencing the corresponding issue.
+4. Submit a pull request referencing the corresponding issue. Target the
+   `dev` branch, not `main`: `main` is the stable branch, and development
+   happens in `dev`.
 5. Participate in the review and discussion of your contribution.
 
 Please keep contributions focused and reasonably small to facilitate review.
@@ -34,6 +39,9 @@ Conventions
 - Keep documentation consistent with your changes.
 - Preserve existing copyright notices and follow the project's GPL licensing
   terms.
+- Start commit messages with a tag, such as `code:` or `doc:`, followed by a
+short description in the imperative form (e.g., `doc: update user manual`).
+See [docs/conventions.md](docs/conventions.md) for the list of tags.
 
 Code of Conduct
 ---------------

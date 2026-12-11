@@ -165,3 +165,7 @@ cython_debug/
 
 # Game screenshots (F12)
 screenshot-*.png
+
+# Local game settings
+config.json
+config.json.*.tmp
