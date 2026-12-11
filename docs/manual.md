@@ -1,7 +1,7 @@
-KobraPy Manual
+TheLifeSnake Manual
 ==============
 
-KobraPy is a simple Python implementation of the classic snake game.
+TheLifeSnake is a simple Python implementation of the classic snake game.
 
 Requirements
 ------------
@@ -19,7 +19,7 @@ alongside it. If `pygame` is already installed in your environment, run
 Setup and Running
 -----------------
 
-Run the following commands from the KobraPy project directory. A virtual
+Run the following commands from the TheLifeSnake project directory. A virtual
 environment keeps Pygame separate from other Python projects and from your
 system Python installation.
 
@@ -98,5 +98,5 @@ a new game.
 Programming Exercise
 --------------------
 
-For instructions on using KobraPy as a programming exercise, see
+For instructions on using TheLifeSnake as a programming exercise, see
 [`docs/exercise.md`](exercise.md).
