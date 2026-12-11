@@ -1027,6 +1027,8 @@ def main():
             if event.key == pygame.K_p:
                 finish_roulette_if_spinning()
                 game_on = not game_on
+            elif event.key == pygame.K_m:
+                toggle_mute()
             elif event.key == pygame.K_r:
                 finish_roulette_if_spinning()
                 snake, apples = start_game()
